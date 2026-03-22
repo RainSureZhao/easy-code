@@ -42,6 +42,27 @@ def get_config_path() -> Path:
         return local_config
     return GLOBAL_CONFIG_PATH
 
+def generate_default_config():
+    """Generate a default config.yaml in the global directory if it doesn't exist."""
+    if not GLOBAL_CONFIG_PATH.exists():
+        default_config = """llm:
+  api_key: "YOUR_API_KEY_HERE"
+  api_base_url: "https://api.openai.com/v1"
+  model_name: "gpt-4o"
+  timeout: 60.0
+  max_retries: 3
+
+logging:
+  level: "INFO"
+  file: "easy_code.log"
+
+mcp:
+  servers: {}
+"""
+        GLOBAL_CONFIG_PATH.write_text(default_config, encoding="utf-8")
+        return True
+    return False
+
 def ensure_directories():
     """Ensure that necessary global project directories exist."""
     GLOBAL_CONFIG_DIR.mkdir(parents=True, exist_ok=True)

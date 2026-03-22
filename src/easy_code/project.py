@@ -21,20 +21,28 @@ SRC_DIR = PACKAGE_DIR.parent
 # Resolve the root directory of the project (easy-code)
 ROOT_DIR = SRC_DIR.parent
 
-# Standardized path to the configuration file
-DEFAULT_CONFIG_PATH = ROOT_DIR / "config.yaml"
-
-# Standardized path for logging output (if configured)
-LOG_DIR = ROOT_DIR / "logs"
+# --- Global User Paths (like Claude Code) ---
+USER_HOME = Path.home()
+GLOBAL_CONFIG_DIR = USER_HOME / ".easycode"
+GLOBAL_CONFIG_PATH = GLOBAL_CONFIG_DIR / "config.yaml"
+LOG_DIR = GLOBAL_CONFIG_DIR / "logs"
 
 def get_project_root() -> Path:
     """Return the absolute path to the project root directory."""
     return ROOT_DIR
 
 def get_config_path() -> Path:
-    """Return the absolute path to the default config.yaml file."""
-    return DEFAULT_CONFIG_PATH
+    """
+    Return the path to the configuration file.
+    It checks the local directory first (./config.yaml),
+    and falls back to the global config (~/.easycode/config.yaml).
+    """
+    local_config = Path.cwd() / "config.yaml"
+    if local_config.exists():
+        return local_config
+    return GLOBAL_CONFIG_PATH
 
 def ensure_directories():
-    """Ensure that necessary project directories exist."""
+    """Ensure that necessary global project directories exist."""
+    GLOBAL_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
     LOG_DIR.mkdir(parents=True, exist_ok=True)

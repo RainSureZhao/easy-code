@@ -52,7 +52,8 @@ def text_editor_tool(
             output = []
             for i, line in enumerate(viewed_lines):
                 line_num = start_idx + i + 1
-                output.append(f"{line_num:6}\t{line.rstrip('\n')}")
+                stripped_line = line.rstrip('\n')
+                output.append(f"{line_num:6}\t{stripped_line}")
                 
             return "\n".join(output) if output else "File is empty."
 

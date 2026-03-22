@@ -23,7 +23,14 @@ class ChatMessage(Static):
 
     def compose(self) -> ComposeResult:
         # Using Markdown to support rich text formatting like bold, italics, code blocks
-        yield Markdown(self.text)
+        yield Markdown(self.text, id="msg-markdown")
+
+    def append_text(self, new_text: str):
+        """Append text to the message and update the markdown."""
+        self.text += new_text
+        # We need to query the markdown widget and update its document
+        markdown_widget = self.query_one("#msg-markdown", Markdown)
+        markdown_widget.update(self.text)
 
 class ChatScreen(Container):
     """The Chat Interface."""
@@ -148,23 +155,50 @@ class ChatScreen(Container):
         
     @work(exclusive=True)
     async def process_agent_response(self, user_msg: str) -> None:
-        """Process the message through the LangChain agent."""
+        """Process the message through the LangChain agent asynchronously with streaming."""
         if not self.agent_executor:
             self.show_error("Agent is not initialized.")
             self.re_enable_inputs()
             return
             
-        try:
-            # We use invoke here for simplicity in UI, astream could be used for typing effect
-            # Note: Because the agent executes tools (which might be sync), it's best to run in a thread
-            # if they block. LangChain's ainvoke usually handles this well.
-            response = await self.agent_executor.ainvoke({"input": user_msg})
-            output_text = response.get("output", "No response generated.")
+        import logging
+        logger = logging.getLogger(__name__)
+        logger.info(f"Starting async streaming agent processing for message: {user_msg}")
             
-            self.add_agent_message(output_text)
+        try:
+            # Create an empty message bubble for the agent first
+            chat_history = self.query_one("#chat-history", VerticalScroll)
+            agent_msg_widget = ChatMessage("", is_user=False)
+            chat_history.mount(agent_msg_widget)
+            chat_history.scroll_end(animate=True)
+
+            logger.info("Calling agent_executor.astream_events()...")
+            
+            # Iterate through the LangGraph event stream
+            async for event in self.agent_executor.astream_events({"input": user_msg}):
+                kind = event["event"]
+                
+                # Check for token streaming events from the chat model
+                if kind == "on_chat_model_stream":
+                    content = event["data"]["chunk"].content
+                    if content:
+                        # Append the token to the widget
+                        agent_msg_widget.append_text(content)
+                        chat_history.scroll_end(animate=False)
+                        
+                # Optional: You can also intercept tool calls here and show a "using tool X..." indicator
+                elif kind == "on_tool_start":
+                    tool_name = event["name"]
+                    agent_msg_widget.append_text(f"\n\n*🛠️ Running tool: `{tool_name}`...*\n\n")
+                    chat_history.scroll_end(animate=False)
+                    
+            logger.info("Agent streaming finished.")
+            
         except Exception as e:
+            logger.error(f"Error during agent invocation: {e}", exc_info=True)
             self.show_error(f"Error generating response: {e}")
         finally:
+            logger.info("Agent processing finished, re-enabling inputs.")
             self.re_enable_inputs()
 
     def add_agent_message(self, text: str):

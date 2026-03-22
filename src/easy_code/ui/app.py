@@ -1,5 +1,15 @@
 import sys
 import os
+import logging
+from easy_code.project import LOG_DIR
+
+# Setup basic logging to a file for UI debugging
+log_file = LOG_DIR / 'easy_code_ui.log'
+logging.basicConfig(
+    filename=str(log_file),
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
 
 # Automatically add the 'src' directory to sys.path so we can run this file directly
 current_dir = os.path.dirname(os.path.abspath(__file__))

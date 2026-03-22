@@ -1,6 +1,7 @@
 import json
 import logging
-from typing import List, Literal, TypedDict
+from typing import List, Literal
+from typing_extensions import TypedDict
 from langchain_core.tools import tool
 
 logger = logging.getLogger(__name__)

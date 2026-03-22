@@ -32,13 +32,26 @@ It integrates advanced features like **Model Context Protocol (MCP)** for dynami
 
 ## 🚀 Installation
 
-You can install and set up EasyCode Agent using either `pip` or `uv` (recommended for faster dependency resolution).
+You can install EasyCode Agent directly from PyPI:
+
+```bash
+pip install easy-code-agent
+```
+
+Or install from source using either `pip` or `uv` (recommended for faster dependency resolution).
 
 ### Prerequisites
 - Python 3.9 or higher
 - An API key for your chosen LLM (e.g., OpenAI, Doubao)
 
-### Option 1: Using `uv` (Recommended)
+### Option 1: Install from PyPI (Recommended)
+
+```bash
+# Install directly from PyPI
+pip install easy-code-agent
+```
+
+### Option 2: Install from source using `uv`
 
 `uv` is an extremely fast Python package installer and resolver.
 
@@ -59,7 +72,7 @@ uv pip install -e .
 uv pip install -r requirements-dev.txt
 ```
 
-### Option 2: Using `pip`
+### Option 3: Install from source using `pip`
 
 ```bash
 # 1. Clone the repository
@@ -76,21 +89,22 @@ pip install -e .
 
 ### 🔧 Verification
 
-To verify that the installation was successful, run:
+To verify that the installation was successful, test the global command:
 
 ```bash
-python run_ui.py
+easycode --version
+# Output should be: EasyCode Agent v0.1.0
 ```
-If the modern Terminal UI launches successfully, you are good to go!
+If this works, you are good to go!
 
 ---
 
 ## ⚙️ Configuration
 
-EasyCode Agent uses a YAML file for configuration. By default, it looks for `config.yaml` in the root directory.
+EasyCode Agent supports a global configuration file, similar to `claude-code`.
 
-### Step 1: Create Configuration File
-Create a `config.yaml` file in the root directory based on this template:
+### Step 1: Create Global Configuration File
+Create a `config.yaml` file in your user's home directory under `~/.easycode/config.yaml` (or locally as `./config.yaml` in your project folder) based on this template:
 
 ```yaml
 llm:
@@ -105,24 +119,19 @@ mcp_servers:
     url: "https://mcp.context7.com/mcp"
 ```
 
-### Step 2: Environment Setup
-Ensure your virtual environment is activated before running the agent.
-
 ---
 
 ## 💻 Usage Instructions
 
 ### Starting the Terminal UI
 
-The primary way to interact with EasyCode Agent is through its rich Terminal UI.
+Because `easycode` is installed globally, you can navigate to any directory on your computer and simply type:
 
 ```bash
-python run_ui.py
+easycode
 ```
-Alternatively, if you are running it directly from the source directory:
-```bash
-python src/easy_code/ui/app.py
-```
+
+This will launch the rich Terminal UI right in your current working directory, allowing the Agent to analyze and edit the files exactly where you are.
 
 ### UI Navigation
 

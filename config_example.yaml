@@ -1,0 +1,46 @@
+# Easy Code Configuration File Example
+# Rename this file to 'config.yaml' (or ~/.easycode/config.yaml for global usage) and fill in your actual values.
+
+llm:
+  # The API Key for your LLM provider
+  # STRONGLY RECOMMENDED: Never commit your actual API key to version control
+  api_key: "YOUR_API_KEY_HERE"
+  
+  # The Base URL for the API
+  # If using official OpenAI, you can comment this out.
+  # If using a proxy or an OpenAI-compatible service (like Doubao, DeepSeek, etc.), provide the URL here.
+  api_base_url: "https://api.openai.com/v1"
+  
+  # The name of the model you want to use
+  model_name: "gpt-4o"
+  
+  # Request timeout in seconds
+  timeout: 60.0
+  
+  # Maximum number of retries for failed requests
+  max_retries: 3
+
+# Logging configuration
+logging:
+  level: "INFO"
+  file: "easy_code.log"
+
+# Model Context Protocol (MCP) configuration
+mcp:
+  # You can configure multiple MCP servers here
+  servers:
+    # Example: A local MCP Server using stdio transport
+    # local_math_server:
+    #   transport: "stdio"
+    #   command: "python"
+    #   args: ["/path/to/math_mcp_server.py"]
+    
+    # Example: A remote MCP Server using Server-Sent Events (SSE)
+    # remote_weather_server:
+    #   transport: "sse"
+    #   url: "http://localhost:8080/sse"
+
+    # Example: A remote MCP Server using streamable HTTP
+    # context7:
+    #   transport: "streamable_http"
+    #   url: "https://mcp.context7.com/mcp"

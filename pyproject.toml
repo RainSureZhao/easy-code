@@ -1,0 +1,24 @@
+[project]
+name = "easy-code"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "zhaorunshuo", email = "zhaorunshuo@bytedance.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx[socks]>=0.28.1",
+    "jinja2>=3.1.6",
+    "langchain-mcp-adapters>=0.2.2",
+    "langchain[openai]>=1.2.13",
+    "langgraph>=1.1.3",
+    "pexpect>=4.9.0",
+    "pydantic>=2.12.5",
+    "rich>=14.3.3",
+    "textual>=8.1.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.10.12,<0.11.0"]
+build-backend = "uv_build"
